@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 文档问答系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">AI Doc QA</h1>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>文档管理</h3>
+        <button id="btn-upload" class="btn btn-primary btn-block">
+          + 上传文档
+        </button>
+        <div id="document-list" class="list-container">
+          <p class="empty-hint">暂无文档</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>对话历史</h3>
+        <button id="btn-new-chat" class="btn btn-outline btn-block">
+          + 新建对话
+        </button>
+        <div id="history-list" class="list-container">
+          <p class="empty-hint">暂无对话</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 欢迎页 -->
+      <div id="view-welcome" class="view active">
+        <div class="welcome">
+          <h2>欢迎使用 AI 文档问答系统</h2>
+          <p>上传 PDF 或 TXT 文档，基于 AI 智能检索与问答</p>
+          <div class="features">
+            <div class="feature-card">
+              <h3>文档上传</h3>
+              <p>支持 PDF / TXT 格式，自动解析与分块</p>
+              <span class="badge badge-ready">已可用</span>
+            </div>
+            <div class="feature-card">
+              <h3>智能问答</h3>
+              <p>基于 RAG 检索增强生成，精准回答</p>
+              <span class="badge badge-ready">已可用</span>
+            </div>
+            <div class="feature-card">
+              <h3>历史记录</h3>
+              <p>保留对话上下文，随时回顾</p>
+              <span class="badge badge-ready">已可用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 聊天视图 -->
+      <div id="view-chat" class="view">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <select id="doc-selector" class="doc-selector">
+              <option value="">全部文档</option>
+            </select>
+            <span id="chat-title" class="chat-title">新对话</span>
+          </div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="normal" title="普通问答">普通问答</button>
+            <button class="mode-btn" data-mode="summary" title="总结论文">总结论文</button>
+            <button class="mode-btn" data-mode="improve" title="改进建议">改进建议</button>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chat-input" class="chat-input" placeholder="输入你的问题..." rows="1"></textarea>
+            <button id="btn-send" class="btn btn-primary btn-send" disabled>发送</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 上传弹窗 -->
+  <div id="upload-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>上传文档</h3>
+        <button id="btn-modal-close" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="drop-zone" class="drop-zone">
+          <p>将文件拖拽到此处，或点击选择</p>
+          <p class="drop-hint">支持 PDF / TXT，最大 20MB</p>
+          <input type="file" id="file-input" accept=".pdf,.txt" hidden>
+        </div>
+        <div id="file-info" class="file-info hidden">
+          <span id="file-name"></span>
+          <span id="file-size"></span>
+          <button id="btn-remove-file" class="btn-close">&times;</button>
+        </div>
+        <div id="upload-progress" class="progress-bar hidden">
+          <div class="progress-fill"></div>
+        </div>
+        <p id="upload-message" class="upload-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-upload" class="btn btn-outline">取消</button>
+        <button id="btn-confirm-upload" class="btn btn-primary" disabled>上传</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

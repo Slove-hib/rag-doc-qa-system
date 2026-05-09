@@ -1,0 +1,17 @@
+node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+data/
+uploads/*
+!uploads/.gitkeep
+
+# Local tooling and temporary files
+.claude/
+tmp/
+*.log
+.DS_Store
